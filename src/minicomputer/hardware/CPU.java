@@ -1,12 +1,6 @@
 package minicomputer.hardware;
 
-/**
- * Represents the Central Processing Unit.
- * Holds its specifications and two registers: the accumulator and the program counter.
- * Instruction execution will be added in Phase 3.
- */
 public class CPU {
-
     private final String model;
     private final int cores;
     private final double clockSpeedGHz;
@@ -29,8 +23,6 @@ public class CPU {
         this.clockSpeedGHz = clockSpeedGHz;
         reset();
     }
-
-    // ---- Controlled access to CPU state ----
 
     public String getModel() {
         return model;
@@ -56,7 +48,6 @@ public class CPU {
         return programCounter;
     }
 
-    /** Sets the program counter. Returns false if the value is negative. */
     public boolean setProgramCounter(int value) {
         if (value < 0) {
             return false;
@@ -65,12 +56,10 @@ public class CPU {
         return true;
     }
 
-    /** Advances the program counter by one instruction. */
     public void incrementProgramCounter() {
         programCounter++;
     }
 
-    /** Resets both registers to zero. */
     public final void reset() {
         accumulator = 0;
         programCounter = 0;

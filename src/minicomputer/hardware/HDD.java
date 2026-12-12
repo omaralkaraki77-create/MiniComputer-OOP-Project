@@ -1,11 +1,6 @@
 package minicomputer.hardware;
 
-/**
- * Hard Disk Drive: data sits on spinning platters, so every operation
- * pays a seek time and the transfer speed depends on the rotation speed (RPM).
- */
 public class HDD extends Storage {
-
     private final int rpm;
 
     public HDD(String deviceName, int totalCapacityGB, int rpm) {
@@ -20,7 +15,6 @@ public class HDD extends Storage {
         return rpm;
     }
 
-    /** Faster platters move data faster: 7200 RPM ~ 160 MB/s, slower disks ~ 100 MB/s. */
     private double getReadSpeedMBps() {
         return rpm >= 7200 ? 160 : 100;
     }
@@ -29,7 +23,6 @@ public class HDD extends Storage {
         return getReadSpeedMBps() * 0.9;
     }
 
-    /** Time for the read/write head to reach the data, in seconds. */
     private double getSeekTimeSeconds() {
         return rpm >= 7200 ? 0.009 : 0.012;
     }

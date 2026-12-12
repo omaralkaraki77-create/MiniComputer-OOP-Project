@@ -8,6 +8,7 @@ Object-Oriented Programming course project (Fall 2026), written in Java.
 |---|---|---|
 | Phase 1 | Classes, objects, constructors, encapsulation, composition | Done |
 | Phase 2 | Inheritance, abstract classes, interfaces, polymorphism | Done |
+| Phase 3 | CPU execution, programs, custom exceptions | Not started |
 
 ## Packages
 
@@ -247,7 +248,14 @@ classDiagram
   - `shutDown()` frees all RAM and resets the CPU.
   - RAM and storage operations are refused while the computer is OFF.
 
+## How to run
 
+Requires a JDK (8 or newer). From the project folder:
+
+```
+javac -d out src/minicomputer/hardware/*.java src/minicomputer/peripherals/*.java src/minicomputer/core/*.java src/minicomputer/app/*.java
+java -cp out minicomputer.app.Main
+```
 
 ## Demo checklist (Phase 2)
 

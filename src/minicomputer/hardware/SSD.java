@@ -1,12 +1,6 @@
 package minicomputer.hardware;
 
-/**
- * Solid State Drive: flash memory with no moving parts, so there is no seek time
- * and transfers are much faster than an HDD. Flash cells wear out with writes,
- * so the SSD also tracks how much data has ever been written to it.
- */
 public class SSD extends Storage {
-
     private static final double READ_SPEED_MBPS = 3500;
     private static final double WRITE_SPEED_MBPS = 3000;
 

@@ -1,8 +1,6 @@
 package minicomputer.peripherals;
 
-/** A monitor with a screen size and resolution. */
 public class Monitor extends PeripheralDevice {
-
     private final double sizeInches;
     private final int widthPx;
     private final int heightPx;

@@ -1,8 +1,6 @@
 package minicomputer.peripherals;
 
-/** A printer that counts the pages it has printed. */
 public class Printer extends PeripheralDevice {
-
     private final boolean color;
     private int pagesPrinted;
 

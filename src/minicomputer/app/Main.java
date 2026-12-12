@@ -15,11 +15,7 @@ import minicomputer.peripherals.Keyboard;
 import minicomputer.peripherals.Monitor;
 import minicomputer.peripherals.Printer;
 
-/**
- * Console application for the MiniComputer simulator (Phases 1 and 2).
- */
 public class Main {
-
     private static final Scanner input = new Scanner(System.in);
 
     public static void main(String[] args) {
@@ -32,7 +28,6 @@ public class Main {
             int choice = readInt("Choose an option: ");
             System.out.println();
             switch (choice) {
-                // ---- Power and information ----
                 case 1:
                     System.out.println(computer.powerOn()
                             ? "Computer powered ON."
@@ -52,7 +47,6 @@ public class Main {
                 case 5:
                     computer.getCpu().displaySpecifications();
                     break;
-                // ---- RAM ----
                 case 6:
                     computer.getRam().displayMemoryStatus();
                     break;
@@ -62,7 +56,6 @@ public class Main {
                 case 8:
                     releaseRam(computer);
                     break;
-                // ---- Storage ----
                 case 9:
                     computer.getStorage().displayStorageStatus();
                     break;
@@ -75,7 +68,6 @@ public class Main {
                 case 12:
                     removeData(computer);
                     break;
-                // ---- Upgrades ----
                 case 13:
                     replaceCpu(computer);
                     break;
@@ -85,7 +77,6 @@ public class Main {
                 case 15:
                     replaceStorage(computer);
                     break;
-                // ---- Peripherals ----
                 case 16:
                     connectDevice(computer);
                     break;
@@ -102,7 +93,6 @@ public class Main {
                                 : "Error: power on the computer first.");
                     }
                     break;
-                // ---- Polymorphism demo ----
                 case 20:
                     polymorphismDemo();
                     break;
@@ -129,9 +119,6 @@ public class Main {
         System.out.println("                0. Exit");
     }
 
-    // ================= Setup =================
-
-    /** Lets the user build a computer; invalid values are rejected and asked again. */
     private static Computer createComputer() {
         while (true) {
             try {
@@ -161,7 +148,6 @@ public class Main {
         return new RAM(readIntDefault("RAM capacity MB [8192]: ", 8192));
     }
 
-    /** Asks for HDD or SSD and returns it as the abstract Storage type. */
     private static Storage readStorage() {
         int type = readIntDefault("Storage type (1 = HDD, 2 = SSD) [1]: ", 1);
         String name = readText("Storage name [Disk 1]: ", "Disk 1");
@@ -174,8 +160,6 @@ public class Main {
         }
         throw new IllegalArgumentException("Storage type must be 1 (HDD) or 2 (SSD).");
     }
-
-    // ================= RAM =================
 
     private static void allocateRam(Computer computer) {
         int mb = readInt("Amount of RAM to allocate (MB): ");
@@ -200,8 +184,6 @@ public class Main {
                     + computer.getRam().getUsedMemoryMB() + " MB).");
         }
     }
-
-    // ================= Storage =================
 
     private static void writeData(Computer computer) {
         int gb = readInt("Size of data to write (GB): ");
@@ -234,8 +216,6 @@ public class Main {
                     + computer.getStorage().getUsedCapacityGB() + " GB).");
         }
     }
-
-    // ================= Upgrades =================
 
     private static boolean checkPoweredOffForUpgrade(Computer computer) {
         if (computer.isPoweredOn()) {
@@ -296,8 +276,6 @@ public class Main {
         }
     }
 
-    // ================= Peripherals =================
-
     private static void connectDevice(Computer computer) {
         if (computer.getFreePorts() == 0) {
             System.out.println("Error: all " + Computer.MAX_PERIPHERALS + " ports are in use.");
@@ -345,12 +323,6 @@ public class Main {
                 : "Error: no connected device named \"" + name + "\".");
     }
 
-    // ================= Polymorphism demo =================
-
-    /**
-     * Shows that the same method call gives different behaviour depending on
-     * the real object type, while the code only knows the parent type.
-     */
     private static void polymorphismDemo() {
         System.out.println("--- Storage: same calls on a List<Storage> ---");
         List<Storage> drives = new ArrayList<Storage>();
@@ -373,8 +345,6 @@ public class Main {
             device.operate();
         }
     }
-
-    // ================= Input helpers =================
 
     private static String readText(String prompt, String defaultValue) {
         System.out.print(prompt);

@@ -1,8 +1,6 @@
 package minicomputer.peripherals;
 
-/** A keyboard with a key layout (for example US or AR). */
 public class Keyboard extends PeripheralDevice {
-
     private final String layout;
 
     public Keyboard(String deviceName, String layout) {
