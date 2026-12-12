@@ -247,14 +247,7 @@ classDiagram
   - `shutDown()` frees all RAM and resets the CPU.
   - RAM and storage operations are refused while the computer is OFF.
 
-## How to run
 
-Requires a JDK (8 or newer). From the project folder:
-
-```
-javac -d out src/minicomputer/hardware/*.java src/minicomputer/peripherals/*.java src/minicomputer/core/*.java src/minicomputer/app/*.java
-java -cp out minicomputer.app.Main
-```
 
 ## Demo checklist (Phase 2)
 
