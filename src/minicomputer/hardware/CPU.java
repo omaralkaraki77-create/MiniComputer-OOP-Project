@@ -71,7 +71,7 @@ public class CPU {
     }
 
     /** Resets both registers to zero. */
-    public void reset() {
+    public final void reset() {
         accumulator = 0;
         programCounter = 0;
     }
